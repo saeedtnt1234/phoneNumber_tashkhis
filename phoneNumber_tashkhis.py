@@ -2,24 +2,24 @@ import phonenumbers
 from phonenumbers import geocoder, carrier
 
 def check_number():
-    number = input("شماره تلفن را به صورت بین‌المللی وارد کنید (مثلاً +989123456789): ")
+    number = input("Enter the phone number in international format (e.g., +989123456789): ")
 
     try:
         phone_number = phonenumbers.parse(number)
 
-        # کشور یا منطقه
-        country = geocoder.description_for_number(phone_number, "fa")
+        # Country or region
+        country = geocoder.description_for_number(phone_number, "en")
 
-        # اپراتور
-        operator = carrier.name_for_number(phone_number, "fa")
+        # Carrier / operator
+        operator = carrier.name_for_number(phone_number, "en")
 
-        print("\nنتیجه بررسی شماره:")
-        print(f"شماره تلفن: {number}")
-        print(f"کشور / منطقه: {country}")
-        print(f"اپراتور: {operator}")
+        print("\nPhone number details:")
+        print(f"Phone Number: {number}")
+        print(f"Country / Region: {country}")
+        print(f"Carrier / Operator: {operator}")
 
     except phonenumbers.NumberParseException:
-        print("شماره وارد شده معتبر نیست!")
+        print("The entered phone number is not valid!")
 
+# Run the program
 check_number()
-

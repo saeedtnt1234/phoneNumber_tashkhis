@@ -22,4 +22,5 @@ def check_number():
         print("The entered phone number is not valid!")
 
 # Run the program
-check_number()
+while True:
+  check_number()
